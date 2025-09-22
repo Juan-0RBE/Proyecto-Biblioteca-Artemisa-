@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Registro - Bluey &amp; Bingo</title>
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+<!-- Tema dinámico -->
+<link id="themeCSS" rel="stylesheet" href="registroBluey.css" />
+</head>
+<body>
+<div class="layout-container">
+    <!-- Barra lateral -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img height="45" width="100" alt="Logo" src="assets/Sad_No.jpg" class="logo" />
+            <div class="theme-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="toggleTheme" />
+                    <span class="slider"></span>
+                </label>
+                <span class="theme-label">Modo Bluey</span>
+            </div>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="/temario.xhtml"><i class="bi bi-folder"></i> Temario</a></li>
+            <li><a href="#"><i class="bi bi-compass"></i> Problemas</a></li>
+            <li><a href="#"><i class="bi bi-book"></i> Libros</a></li>
+            <li><a href="/linksValiosos.xhtml"><i class="bi bi-link-45deg"></i> Links valiosos</a></li>
+            <li><a href="#"><i class="bi bi-calendar"></i> Eventos</a></li>
+            <li class="submenu-parent">
+                <a href="#" class="submenu-toggle" onclick="toggleSubmenu(event)"><i class="bi bi-three-dots"></i> Jueces Online</a>
+                <ul class="submenu">
+                    <li><a href="https://domjudgeacademicueb.com/public" target="_blank"><i class="bi bi-code-slash"></i> DomJudge</a></li>
+                    <li><a href="https://www.codechef.com" target="_blank"><i class="bi bi-cup-hot"></i> CodeChef</a></li>
+                    <li><a href="https://vjudge.net/group/cuevadelprofdiego" target="_blank"><i class="bi bi-emoji-smile"></i> Vjudge</a></li>
+                    <li><a href="https://onlinejudge.org" target="_blank"><i class="bi bi-keyboard"></i> Online Judge</a></li>
+                </ul>
+            </li>
+            <li class="divider"></li>
+            <li><a href="inicioSesionBlueyBingo" class="logout-btn"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="main-content">
+        <div class="login-container">
+            <div class="login-card animate__animated animate__fadeIn">
+                <div class="login-header">
+                    <h2>Crear Cuenta</h2>
+                    <p>¡Únete a nuestra comunidad!</p>
+                </div>
+                <div class="card-body">
+                    <form id="registerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">Nombre</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                    <input type="text" class="form-control" id="firstName" placeholder="Tu nombre" required="required" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Apellido</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                    <input type="text" class="form-control" id="lastName" placeholder="Tu apellido" required="required" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Usuario</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-at"></i></span>
+                                <input type="text" class="form-control" id="username" placeholder="Elige un nombre de usuario" required="required" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Selecciona tu rol</label>
+                            <div class="role-options">
+                                <div class="role-option" data-role="estudiante" onclick="selectRole(this)">
+                                    <i class="bi bi-mortarboard"></i>
+                                    <div>Estudiante</div>
+                                </div>
+                                <div class="role-option" data-role="profesor" onclick="selectRole(this)">
+                                    <i class="bi bi-person-badge"></i>
+                                    <div>Profesor</div>
+                                </div>
+                                <div class="role-option" data-role="administrador" onclick="selectRole(this)">
+                                    <i class="bi bi-shield-lock"></i>
+                                    <div>Administrador</div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="role" name="role" required="required" />
+                        </div>
+
+                        <div class="admin-key-container mb-3" id="adminKeyContainer">
+                            <label for="adminKey" class="form-label">Clave especial de administrador</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-key"></i></span>
+                                <input type="password" class="form-control" id="adminKey" placeholder="Ingresa la clave especial" />
+                                <span class="input-group-text password-toggle" onclick="togglePassword('adminKey')">
+                                    <i class="bi bi-eye"></i>
+                                </span>
+                            </div>
+                            <div class="form-text">Solo los administradores autorizados tienen esta clave</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo electrónico</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" placeholder="tu.correo@ejemplo.com" required="required" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="university" class="form-label">Universidad</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-building"></i></span>
+                                <input type="text" class="form-control" id="university" placeholder="Nombre de tu universidad" required="required" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="password" placeholder="Crea una contraseña segura" required="required" />
+                                <span class="input-group-text password-toggle" onclick="togglePassword('password')">
+                                    <i class="bi bi-eye"></i>
+                                </span>
+                            </div>
+                            <div class="form-text">Mínimo 8 caracteres, con letras y números</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="confirmPassword" class="form-label">Confirmar contraseña</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="Repite tu contraseña" required="required" />
+                                <span class="input-group-text password-toggle" onclick="togglePassword('confirmPassword')">
+                                    <i class="bi bi-eye"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="terms" required="required" />
+                            <label class="form-check-label" for="terms">Acepto los <a href="#">términos y condiciones</a></label>
+                        </div>
+
+                        <button type="submit" class="btn btn-login w-100 mb-3">Registrarse</button>
+
+                        <div class="text-center">
+                            <p>¿Ya tienes una cuenta? <a href="inicioSesionBlueyBingo" class="register-link">Inicia sesión aquí</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // CAMBIO DE TEMA
+    const toggleBtn = document.getElementById("toggleTheme");
+    const themeLabel = document.querySelector(".theme-label");
+    const themeLink = document.getElementById("themeCSS");
+
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "bingo") {
+        themeLink.href = "css/registroBingo.css";
+        toggleBtn.checked = true;
+        themeLabel.textContent = "Modo Bingo";
+    } else {
+        themeLink.href = "css/registroBluey.css";
+        toggleBtn.checked = false;
+        themeLabel.textContent = "Modo Bluey";
+    }
+
+    toggleBtn.addEventListener("change", () => {
+        if (toggleBtn.checked) {
+            themeLink.href = "css/registroBingo.css";
+            localStorage.setItem("theme", "bingo");
+            themeLabel.textContent = "Modo Bingo";
+        } else {
+            themeLink.href = "css/registroBluey.css";
+            localStorage.setItem("theme", "bluey");
+            themeLabel.textContent = "Modo Bluey";
+        }
+    });
+
+    // SELECCIÓN DE ROL
+    function selectRole(element) {
+        document.querySelectorAll('.role-option').forEach(opt => opt.classList.remove('selected'));
+        element.classList.add('selected');
+        const role = element.getAttribute('data-role');
+        document.getElementById('role').value = role;
+
+        const adminKeyContainer = document.getElementById('adminKeyContainer');
+        if (role === 'administrador') {
+            adminKeyContainer.style.display = 'block';
+            document.getElementById('adminKey').setAttribute('required', '');
+        } else {
+            adminKeyContainer.style.display = 'none';
+            document.getElementById('adminKey').removeAttribute('required');
+        }
+    }
+
+    // TOGGLE CONTRASEÑA
+    function togglePassword(inputId) {
+        const passwordInput = document.getElementById(inputId);
+        const toggleIcon = passwordInput.nextElementSibling.querySelector('i');
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleIcon.classList.replace('bi-eye', 'bi-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            toggleIcon.classList.replace('bi-eye-slash', 'bi-eye');
+        }
+    }
+
+    // VALIDACIÓN FORMULARIO
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const role = document.getElementById('role').value;
+        if (!role) { alert("Por favor, selecciona un rol"); return; }
+
+        if (role === 'administrador') {
+            const adminKey = document.getElementById('adminKey').value;
+            if (!adminKey) { alert("Ingresa la clave especial de administrador"); return; }
+            if (adminKey !== "LeEspecialKi69") { alert("Clave de administrador incorrecta"); return; }
+        }
+
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        if (password !== confirmPassword) { alert("Las contraseñas no coinciden"); return; }
+        if (password.length &lt; 8) { alert("La contraseña debe tener al menos 8 caracteres"); return; }
+
+        if (!document.getElementById("terms").checked) { alert("Debes aceptar los términos y condiciones"); return; }
+
+        alert("¡Registro exitoso! Bienvenido/a a nuestra comunidad");
+        // window.location.href = "inicioSesionBlueyBingo"; // Redirigir si deseas
+    });
+
+    // SUBMENÚ
+    function toggleSubmenu(event) {
+        event.preventDefault();
+        const parent = event.currentTarget.parentElement;
+        const submenu = parent.querySelector('.submenu');
+
+        document.querySelectorAll('.submenu').forEach(item => { if (item !== submenu) item.style.display = 'none'; });
+
+        submenu.style.display = (submenu.style.display === 'block') ? 'none' : 'block';
+    }
+
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.submenu-parent')) {
+            document.querySelectorAll('.submenu').forEach(item => item.style.display = 'none');
+        }
+    });
+</script>
+</body>
+</html>

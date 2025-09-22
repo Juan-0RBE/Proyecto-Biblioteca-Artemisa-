@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Inicio de Sesión - Bluey &amp; Bingo</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- Tema claro (Bingo) por defecto -->
+    <link rel="stylesheet" href="css/bingo.css" id="theme-style"/>
+</head>
+<body>
+    <div class="layout-container">
+        <!-- Barra lateral -->
+        <!-- Contenido principal -->
+        <div class="main-content">
+            <div class="login-container">
+                <div class="login-card animate__animated animate__fadeIn">
+                    <div class="login-header">
+                        <h2>Iniciar Sesión</h2>
+                        <p>¡Únete a la diversión!</p>
+                    </div>
+                    
+                    <div class="card-body">
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Usuario</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                    <input type="text" class="form-control" id="username" placeholder="Tu nombre de usuario" required="required"/>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="password" class="form-label">Contraseña</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                    <input type="password" class="form-control" id="password" placeholder="Tu contraseña" required="required"/>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe"/>
+                                <label class="form-check-label" for="rememberMe">Recordarme</label>
+                            </div>
+                            
+                            <button type="button" class="btn btn-login w-100 mb-3" onclick="window.location.href='/proyectosegundocorteartemisabluey/paginaPrincipal.xhtml'">Iniciar Sesión</button>
+                            
+                            <div class="text-center">
+                                <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <p>¿No tienes una cuenta? <a href="registro.xhtml" class="register-link">Regístrate aquí</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidad para cambiar entre temas
+        const toggleBtn = document.getElementById("toggleTheme");
+        const themeLink = document.getElementById("theme-style");
+        const body = document.body;
+        const savedTheme = localStorage.getItem("theme");
+        
+        if (savedTheme) {
+            themeLink.href = savedTheme;
+            toggleBtn.checked = savedTheme.includes("bluey");
+            if (toggleBtn.checked) {
+                body.classList.add("theme-dark");
+            }
+        }
+
+        toggleBtn.addEventListener("change", () => {
+            if (toggleBtn.checked) {
+                themeLink.setAttribute("href", "css/bluey.css");
+                localStorage.setItem("theme", "css/bluey.css");
+                body.classList.add("theme-dark");
+            } else {
+                themeLink.setAttribute("href", "css/bingo.css");
+                localStorage.setItem("theme", "css/bingo.css");
+                body.classList.remove("theme-dark");
+            }
+        });
+
+
+        // Función para mostrar/ocultar submenús
+        function toggleSubmenu(event) {
+            event.preventDefault();
+            const parent = event.currentTarget.parentElement;
+            const submenu = parent.querySelector('.submenu');
+            
+            // Cerrar otros submenús abiertos
+            document.querySelectorAll('.submenu').forEach(item => {
+                if (item !== submenu) {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Alternar el submenú actual
+            if (submenu.style.display === 'block') {
+                submenu.style.display = 'none';
+            } else {
+                submenu.style.display = 'block';
+            }
+        }
+
+        // Cerrar submenús al hacer clic fuera de ellos
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.submenu-parent')) {
+                document.querySelectorAll('.submenu').forEach(item => {
+                    item.style.display = 'none';
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,405 @@
+@charset "UTF-8";
+/* Estilos para el tema Bingo (claro) - Paleta oficial */
+:root {
+	--light-cream: #FEF9D9;
+	--soft-orange: #FFB16F;
+	--dark-orange: #E2793B;
+	--primary-color: var(--soft-orange);
+	--primary-hover: var(--dark-orange);
+	--secondary-color: #FFEB3B;
+	--background: linear-gradient(135deg, var(--light-cream) 0%, #fef2c2
+		100%);
+	--card-bg: #ffffff;
+	--text-color: #5a3d5c;
+	--text-secondary: #8d6b8f;
+	--input-bg: #ffffff;
+	--input-border: #FFD5B8;
+	--input-focus: var(--dark-orange);
+	--link-color: var(--dark-orange);
+	--shadow: 0 10px 30px rgba(226, 121, 59, 0.2);
+	--sidebar-bg: linear-gradient(135deg, var(--soft-orange) 0%,
+		var(--dark-orange) 100%);
+}
+
+body {
+	background: var(--background);
+	color: var(--text-color);
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.layout-container {
+	display: flex;
+	min-height: 100vh;
+}
+
+/* Barra lateral */
+.sidebar {
+	width: 280px;
+	background: var(--sidebar-bg);
+	color: white;
+	padding: 25px 20px;
+	display: flex;
+	flex-direction: column;
+	box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header {
+	text-align: center;
+	margin-bottom: 30px;
+	padding-bottom: 20px;
+	border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.sidebar-logo {
+	max-width: 120px;
+	border-radius: 50%;
+	border: 4px solid white;
+	margin-bottom: 15px;
+	background-color: white;
+	padding: 5px;
+}
+
+.sidebar-header h2 {
+	font-weight: 700;
+	margin-bottom: 5px;
+	font-size: 1.5rem;
+	text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-header p {
+	opacity: 0.9;
+	font-size: 0.9rem;
+}
+
+.sidebar-nav {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	flex-grow: 1;
+}
+
+.sidebar-nav li {
+	margin-bottom: 8px;
+}
+
+.sidebar-nav a {
+	display: flex;
+	align-items: center;
+	padding: 12px 15px;
+	color: white;
+	text-decoration: none;
+	border-radius: 8px;
+	transition: all 0.3s;
+	background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-nav a:hover {
+	background-color: rgba(255, 255, 255, 0.3);
+	transform: translateX(5px);
+}
+
+.sidebar-nav i {
+	margin-right: 10px;
+	font-size: 1.2rem;
+}
+
+.sidebar-footer {
+	margin-top: auto;
+	padding-top: 20px;
+	border-top: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.theme-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: rgba(255, 255, 255, 0.2);
+	padding: 10px;
+	border-radius: 8px;
+}
+
+.switch {
+	position: relative;
+	display: inline-block;
+	width: 60px;
+	height: 34px;
+}
+
+.switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: var(--dark-orange);
+	transition: .4s;
+	border-radius: 34px;
+}
+
+.slider:before {
+	position: absolute;
+	content: "";
+	height: 26px;
+	width: 26px;
+	left: 4px;
+	bottom: 4px;
+	background-color: white;
+	transition: .4s;
+	border-radius: 50%;
+}
+
+input:checked+.slider:before {
+	transform: translateX(26px);
+}
+
+.theme-label {
+	margin-left: 10px;
+	font-weight: 500;
+	color: white;
+}
+
+/* Contenido principal */
+.main-content {
+	flex-grow: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background-color: var(--light-cream);
+}
+
+.login-container {
+	width: 100%;
+	max-width: 400px;
+}
+
+.login-card {
+	border-radius: 15px;
+	box-shadow: var(--shadow);
+	border: none;
+	overflow: hidden;
+	background-color: var(--card-bg);
+	transition: transform 0.3s;
+}
+
+.login-card:hover {
+	transform: translateY(-5px);
+}
+
+.login-header {
+	padding: 25px;
+	text-align: center;
+	background: linear-gradient(135deg, var(--soft-orange) 0%,
+		var(--dark-orange) 100%);
+	color: white;
+	position: relative;
+	overflow: hidden;
+}
+
+.login-header::before {
+	content: "";
+	position: absolute;
+	top: -50%;
+	left: -50%;
+	width: 200%;
+	height: 200%;
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%,
+		transparent 60%);
+	transform: rotate(30deg);
+}
+
+.login-header h2 {
+	font-weight: 700;
+	margin: 0;
+	position: relative;
+}
+
+.login-header p {
+	margin: 10px 0 0;
+	opacity: 0.9;
+	position: relative;
+}
+
+.card-body {
+	padding: 30px;
+}
+
+.form-label {
+	font-weight: 500;
+	margin-bottom: 8px;
+	color: var(--text-color);
+}
+
+.input-group {
+	transition: transform 0.3s;
+}
+
+.input-group:focus-within {
+	transform: scale(1.02);
+}
+
+.input-group-text {
+	background-color: var(--input-bg);
+	border: 1px solid var(--input-border);
+	border-right: none;
+	color: var(--dark-orange);
+}
+
+.form-control {
+	border: 1px solid var(--input-border);
+	border-left: none;
+	padding: 12px;
+	background-color: var(--input-bg);
+	color: var(--text-color);
+	transition: all 0.3s;
+}
+
+.form-control:focus {
+	box-shadow: 0 0 0 0.2rem rgba(226, 121, 59, 0.25);
+	border-color: var(--input-focus);
+}
+
+.btn-login {
+	background-color: var(--soft-orange);
+	border: none;
+	padding: 12px;
+	font-weight: 600;
+	color: white;
+	transition: all 0.3s;
+	border-radius: 8px;
+	position: relative;
+	overflow: hidden;
+}
+
+.btn-login::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4),
+		transparent);
+	transition: 0.5s;
+}
+
+.btn-login:hover {
+	background-color: var(--dark-orange);
+	transform: translateY(-2px);
+}
+
+.btn-login:hover::before {
+	left: 100%;
+}
+
+.forgot-link, .register-link {
+	color: var(--link-color);
+	text-decoration: none;
+	transition: color 0.3s;
+	font-weight: 500;
+}
+
+.forgot-link:hover, .register-link:hover {
+	color: var(--primary-hover);
+	text-decoration: underline;
+}
+
+.card-footer {
+	background-color: var(--card-bg);
+	border-top: 1px solid var(--input-border);
+	color: var(--text-secondary);
+	padding: 20px;
+	text-align: center;
+}
+
+.form-check-input {
+	border: 1px solid var(--input-border);
+}
+
+.form-check-input:checked {
+	background-color: var(--dark-orange);
+	border-color: var(--dark-orange);
+}
+
+/* Elementos decorativos Bingo */
+.bingo-decoration {
+	position: absolute;
+	opacity: 0.1;
+	z-index: 0;
+}
+
+.deco-1 {
+	top: 10%;
+	left: 5%;
+	width: 80px;
+	height: 80px;
+	background: radial-gradient(circle, var(--soft-orange) 0%, transparent
+		70%);
+	border-radius: 50%;
+}
+
+.deco-2 {
+	bottom: 15%;
+	right: 10%;
+	width: 60px;
+	height: 60px;
+	background: radial-gradient(circle, var(--dark-orange) 0%, transparent
+		70%);
+	border-radius: 50%;
+}
+
+/* Responsive */
+@media ( max-width : 992px) {
+	.layout-container {
+		flex-direction: column;
+	}
+	.sidebar {
+		width: 100%;
+		padding: 15px;
+	}
+	.sidebar-nav {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 10px;
+	}
+	.sidebar-nav li {
+		margin-bottom: 0;
+	}
+	.sidebar-nav a {
+		padding: 8px 12px;
+	}
+	.main-content {
+		padding: 30px 20px;
+	}
+	.bingo-decoration {
+		display: none;
+	}
+}
+
+@media ( max-width : 576px) {
+	.sidebar-nav {
+		flex-direction: column;
+		gap: 5px;
+	}
+	.sidebar-nav a {
+		justify-content: center;
+	}
+	.login-container {
+		padding: 0 10px;
+	}
+	.theme-toggle {
+		flex-direction: column;
+		gap: 10px;
+	}
+	.theme-label {
+		margin-left: 0;
+	}
+}

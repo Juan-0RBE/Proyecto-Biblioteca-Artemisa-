@@ -1,0 +1,161 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:pt="http://xmlns.jcp.org/jsf/passthrough">
+
+<h:head>
+	<meta charset="UTF-8"></meta>
+	<title>biblioteca ARTESIMA</title>
+	<link rel="icon" href="assets/favicon.png" type="images" />
+	<!-- Importar Bootstrap -->
+	<link
+		href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+		rel="stylesheet"></link>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+	<link rel="stylesheet"
+		href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+	<!-- Fonts -->
+	<link
+		href="https://fonts.googleapis.com/css2?family=Copperplate&amp;display=swap"
+		rel="stylesheet" />
+
+	<!-- Importar Animate.css -->
+	<link rel="stylesheet"
+		href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+	<link href="css/paginaPrincipal.css" rel="stylesheet"></link>
+</h:head>
+
+<h:body>
+	<!-- Sidebar -->
+	<div class="sidebar">
+		<div class="sidebar-header">
+			<div class="logo"></div>
+			<div class="theme-toggle">
+				<label class="switch"> <input type="checkbox"
+					id="toggleTheme" /> <span class="slider"></span>
+				</label>
+			</div>
+		</div>
+
+		<ul class="sidebar-nav">
+			<li><a href="/proyectosegundocorteartemisabluey/temario.xhtml"><i
+					class="bi bi-folder"></i> Temario</a></li>
+			<li><a href="/proyectosegundocorteartemisabluey/problemas.xhtml"><i
+					class="bi bi-compass"></i> Problemas</a></li>
+			<li><a href="/proyectosegundocorteartemisabluey/libros.xhtml"><i
+					class="bi bi-book"></i> Libros</a></li>
+			<li><a
+				href="/proyectosegundocorteartemisabluey/linksValiosos.xhtml"><i
+					class="bi bi-link-45deg"></i> Links valiosos</a></li>
+			<li><a href="proyectosegundocorteartemisabluey/eventos.xhtml"><i
+					class="bi bi-calendar"></i> Eventos</a></li>
+
+			<!-- Submenú de jueces online -->
+			<li class="submenu-parent"><a href="#" class="submenu-toggle"
+				onclick="toggleSubmenu(event)"><i class="bi bi-three-dots"></i>
+					Jueces Online</a>
+				<ul class="submenu">
+					<li><a href="https://domjudgeacademicueb.com/public"
+						target="_blank"><i class="bi bi-code-slash"></i> DomJudge</a></li>
+					<li><a href="https://www.codechef.com" target="_blank"><i
+							class="bi bi-cup-hot"></i> CodeChef</a></li>
+					<li><a href="https://vjudge.net/group/cuevadelprofdiego"
+						target="_blank"><i class="bi bi-emoji-smile"></i> Vjudge</a></li>
+					<li><a href="https://onlinejudge.org" target="_blank"><i
+							class="bi bi-keyboard"></i> Online Judge</a></li>
+				</ul></li>
+
+			<li class="divider"></li>
+
+			<li><a href="inicioSesionBlueyBingo" class="logout-btn"><i
+					class="bi bi-box-arrow-right"></i> Logout</a></li>
+		</ul>
+	</div>
+
+	<!-- cuerpo a la derecha -->
+	<div class="main">
+		<div class="banner-intro"></div>
+		<div class ="mensaje-bienvenida">
+			<img alt="Bluey botandose los prohibidos"
+				src="assets/Le-bluey-dancin.gif" height="30" /> <span
+				class="intermedium-text">Programación competitiva... ¡al
+				alcance de todos!</span> <img
+				alt="Bluey botandose los prohibidos izquierdistas"
+				src="assets/nicnad-yeulb-eL.gif" height="30" />
+		</div>
+
+
+
+		<!-- Tarjetas -->
+		<div class="card-container">
+			<p:card style="width: 25em" pt:role="region">
+				<f:facet name="header">
+					<img alt="Programming-Languages"
+						src="assets/programming-languages_noBG.gif" />
+				</f:facet>
+				<f:facet name="title">
+					<p>¿Qué puedes obtener?</p>
+				</f:facet>
+				<p>
+					╔═════════ ≪ °❈° ≫ ═════════╗<br /> <br /> obtendrás habilidades
+					laborales... además de:<br /> <br /> ➤ Una gran capacidad y mejor
+					entendimiento para resolver problemas<br /> ➤ ¡Mejorar tu
+					escritura y sintaxis de código!<br /> ➤ Amplia y domina tu lógica
+					matemática.<br /> ➤ ¡Perfecciona el trabajo en equipo con tus
+					compañeros!<br /> ➤ Adquiere conocimientos en algoritmos<br /> <br />
+					╚═════════ ≪ °❈° ≫ ═════════╝
+				</p>
+			</p:card>
+			<p:card style="width: 25em" pt:role="region">
+				<f:facet name="header">
+					<img alt="Bluey programando con tremenda elegancia"
+						src="assets/bluey-typing.gif" />
+				</f:facet>
+				<f:facet name="title">
+        ¿...y oportunidades?
+    </f:facet>
+
+				<p>
+					╔═════════ ≪ °❈° ≫ ═════════╗<br /> Tendrás mas versatilidad en
+					entrevistas de trabajo orientadas a programadores, pero siendo más
+					específicos..:<br /> <br /> ➤ ¡Tendrás mayor confianza a la hora
+					de programar!<br /> ➤ No siempre se gana, pero del fracaso es una
+					oportunidad de mejorar, ¡aprende de él!<br /> ➤ Amplía tu
+					portafolio para un mejor futuro.<br /> ➤ ¡Accede a variadas
+					oportunidades laborales!<br /> ➤ Y lo más importante, mejora tu
+					calidad de vida a largo plazo_<br /> ╚═════════ ≪ °❈° ≫ ═════════╝
+				</p>
+
+			</p:card>
+		</div>
+	</div>
+
+
+	<script>
+const toggleBtn = document.getElementById("toggleTheme");
+const body = document.body;
+
+if (localStorage.getItem("theme") === "dark") {
+  body.classList.add("dark-mode");
+  toggleBtn.checked = true;
+}
+
+toggleBtn.addEventListener("change", () => {
+  if (toggleBtn.checked) {
+    body.classList.add("dark-mode");
+    localStorage.setItem("theme", "dark");
+  } else {
+    body.classList.remove("dark-mode");
+    localStorage.setItem("theme", "light");
+  }
+});
+</script>
+</h:body>
+</html>

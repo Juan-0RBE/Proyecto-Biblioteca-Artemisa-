@@ -1,0 +1,136 @@
+/* Variables para tema oscuro */
+:root {
+	--primary-color: #5dade2;
+	--primary-hover: #3498db;
+	--background-color: #1a1a2e;
+	--card-bg: #16213e;
+	--text-color: #e6e6e6;
+	--text-secondary: #a0a0a0;
+	--border-color: #2d4059;
+	--shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+	--success-color: #2ecc71;
+	--header-bg: #16213e;
+	--menu-bg: #16213e;
+	--menu-hover: #1e3a5f;
+	--code-bg: #0f3460;
+	--modal-overlay: rgba(0, 0, 0, 0.7);
+}
+
+/* Aplicar el tema oscuro */
+body {
+	background-color: var(--background-color);
+	color: var(--text-color);
+}
+
+header {
+	background-color: var(--header-bg);
+	box-shadow: var(--shadow);
+}
+
+header h1 {
+	color: var(--primary-color);
+}
+
+.card {
+	background-color: var(--card-bg);
+	box-shadow: var(--shadow);
+}
+
+.p-menubar {
+	background-color: var(--menu-bg) !important;
+	border: 1px solid var(--border-color) !important;
+}
+
+.menu-link, .submenu-link {
+	color: var(--text-color) !important;
+}
+
+.menu-link:hover, .submenu-link:hover {
+	color: var(--primary-color) !important;
+	background-color: var(--menu-hover) !important;
+}
+
+.submenu-root {
+	color: var(--text-color) !important;
+}
+
+details {
+	border: 1px solid var(--border-color);
+}
+
+summary {
+	background-color: var(--card-bg);
+}
+
+.contenido {
+	border-top: 1px solid var(--border-color);
+}
+
+th, td {
+	border-bottom: 1px solid var(--border-color);
+}
+
+th {
+	background-color: #1e3a5f;
+}
+
+tr:hover {
+	background-color: #1e3a5f;
+}
+
+.modal_container {
+	background-color: var(--card-bg);
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.modal_paragraph {
+	background-color: var(--code-bg);
+	color: var(--text-color);
+}
+
+/* Ajustes específicos para el toggle en modo oscuro */
+.slider {
+	background-color: #555;
+}
+
+/* Ajustar colores de código para mejor contraste */
+.modal_paragraph code {
+	color: #e6e6e6;
+}
+
+/* Mejorar visibilidad de los logos en modo oscuro */
+.modal_java, .modal_c, .modal_python {
+	filter: brightness(0.9);
+}
+
+.ui-menubar-topbar {
+	position: fixed; /* fijo arriba */
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 1000;
+	background: #fff; /* o el color que quieras */
+	border: none;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.ui-menubar-topbar .ui-menuitem-link {
+	padding: 1rem;
+}
+
+.logout-btn {
+	margin-right: 1rem;
+}
+
+.ui-menubar-topbar {
+	background: #1e1e1e; /* Fondo oscuro */
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.ui-menubar-topbar .ui-menuitem-link {
+	color: #f0f0f0;
+}
+
+.ui-menubar-topbar .ui-menuitem-link:hover {
+	background: #333;
+}
