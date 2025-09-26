@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:pt="http://xmlns.jcp.org/jsf/passthrough" lang="es">
+<h:head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Biblioteca Artemisa</title>
+
+	<!-- Importar Bootstrap -->
+	<link
+		href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+		rel="stylesheet" />
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+	<!-- Estilo por defecto (claro) -->
+	<link id="theme-style" rel="stylesheet" href="css/index.css" />
+
+</h:head>
+<h:body>
+	<!-- Main -->
+	<main>
+		<h:form>
+			<p:growl id="messages" />
+
+			<p:menubar hideDelay="1000">
+
+				<!-- Logo + toggle al inicio -->
+				<f:facet name="start">
+					<div style="display: flex; align-items: center; gap: 1rem;">
+						<div class="banner-intro"></div>
+						<div class="theme-toggle">
+							<label class="switch"> <input type="checkbox"
+								id="toggleTheme" /> <span class="slider"></span>
+							</label>
+						</div>
+					</div>
+				</f:facet>
+
+				<!-- Categorías principales -->
+				<p:menuitem value="Temario" icon="pi pi-folder-open"
+					outcome="/temario.xhtml" styleClass="menu-link" />
+
+				<p:menuitem value="Problemas" icon="pi pi-compass" outcome="/problema.xhtml"
+					styleClass="menu-link" />
+
+				<p:menuitem value="Links valiosos" icon="pi pi-external-link"
+					outcome="/links.xhtml" styleClass="menu-link" />
+
+				<p:menuitem value="Gestion Contenido" icon="pi pi-external-link"
+					rendered="#{loginBean.tipoCuenta eq 'ADMIN' or loginBean.tipoCuenta eq 'PROFESOR'}"
+					outcome="/gestionContenido.xhtml" styleClass="menu-link" />
+
+				<!-- Submenú de jueces online -->
+				<p:submenu label="Jueces Online" icon="pi pi-fw pi-ellipsis-h"
+					styleClass="submenu-root">
+					<p:menuitem value="DomJudge" icon="pi pi-code"
+						url="https://domjudgeacademicueb.com/public" target="_blank"
+						styleClass="submenu-link" />
+					<p:menuitem value="CodeChef" icon="pi pi-cup-hot"
+						url="https://www.codechef.com" target="_blank"
+						styleClass="submenu-link" />
+					<p:menuitem value="Vjudge" icon="pi pi-smile"
+						url="https://vjudge.net/group/cuevadelprofdiego" target="_blank"
+						styleClass="submenu-link" />
+					<p:menuitem value="Online Judge" icon="pi pi-keyboard"
+						url="https://onlinejudge.org" target="_blank"
+						styleClass="submenu-link" />
+				</p:submenu>
+
+				<p:divider layout="vertical" />
+
+
+				<f:facet name="end">
+					<p:button value="Cerrar sesión" icon="pi pi-fw pi-sign-out"
+						action="#{loginBean.cerrarSesion}" />
+				</f:facet>
+
+			</p:menubar>
+		</h:form>
+
+
+
+		<header>
+			<img src="assets/programming-languages_noBG.gif" alt="gif logo" />
+			<h1>Biblioteca Artemisa</h1>
+			<p>🚀 Programación competitiva para todos</p>
+		</header>
+
+		<section class="cards-section">
+			<div class="card">
+				<h2>¿Qué habilidades voy a mejorar?</h2>
+				<ul>
+					<li>➡️ Resolver problemas complejos</li>
+					<li>➡️ Mejorar lógica matemática</li>
+					<li>➡️ Sintaxis y escritura de código</li>
+					<li>➡️ Trabajo en equipo</li>
+					<li>➡️ Conocimiento de algoritmos</li>
+				</ul>
+			</div>
+
+			<div class="card">
+				<h2>¿Qué oportunidades obtendré?</h2>
+				<ul>
+					<li>✔️ Confianza al programar</li>
+					<li>✔️ Resiliencia al fracaso</li>
+					<li>✔️ Crecimiento de portafolio</li>
+					<li>✔️ Acceso a más oportunidades</li>
+					<li>✔️ Mejora en calidad de vida</li>
+				</ul>
+			</div>
+		</section>
+
+		<footer>
+			Desarrollado por <strong>GC, JG, AF, EM, JO</strong> | Proyecto
+			Artemis 2025 <a href="https://github.com">🐙 GitHub</a>
+		</footer>
+	</main>
+
+	<script>
+    function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        document.getElementById('toggleTheme').checked = (newTheme === 'dark');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.getElementById('toggleTheme').checked = (savedTheme === 'dark');
+        document.getElementById('toggleTheme').addEventListener('change', toggleTheme);
+    });
+</script>
+
+</h:body>
+</html>
