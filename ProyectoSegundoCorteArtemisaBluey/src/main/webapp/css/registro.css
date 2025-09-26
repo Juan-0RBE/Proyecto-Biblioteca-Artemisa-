@@ -1,0 +1,278 @@
+@charset "UTF-8";
+/* Estilos para los roles */
+:root {
+	--light-cream: #FEF9D9;
+	--soft-orange: #FFB16F;
+	--dark-orange: #E2793B;
+	--custom-white: #ffffff;
+	--primary-color: var(--soft-orange);
+	--primary-hover: var(--dark-orange);
+	--secondary-color: #FFEB3B;
+	--background: linear-gradient(135deg, var(--light-cream) 0%, #fef2c2
+		100%);
+	--card-bg: #ffffff;
+	--text-color: #5a3d5c;
+	--text-secondary: #8d6b8f;
+	--input-bg: #ffffff;
+	--input-border: #FFD5B8;
+	--input-focus: var(--dark-orange);
+	--link-color: var(--dark-orange);
+	--shadow: 0 10px 30px rgba(226, 121, 59, 0.2);
+	--sidebar-bg: linear-gradient(0deg, rgb(254, 189, 89) 100%,
+		var(--soft-orange) 0%);
+	--logo-image: url("../assets/banner-artemisa-light.jpg");
+	--banner-image: url("../assets/banner-intro-light.png");
+	--sidebutton-color: #E2793B;
+	--sidebutton-hover: rgb(253, 250, 219);
+	--sidetoggle-switch: #E2793B;
+	--main-bg: #FEF9D9;
+	--card-bg: rgb(250, 176, 112);
+	--card-text: #773711;
+	--sign-bg: rgb(255, 255, 255);
+}
+
+.theme-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.switch {
+	position: relative;
+	display: inline-block;
+	width: 50px;
+	height: 24px;
+}
+
+.switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: #ccc;
+	transition: .4s;
+	border-radius: 24px;
+}
+
+.slider:before {
+	position: absolute;
+	content: "";
+	height: 16px;
+	width: 16px;
+	left: 4px;
+	bottom: 4px;
+	background-color: white;
+	transition: .4s;
+	border-radius: 50%;
+}
+
+input:checked+.slider {
+	background-color: #FFB16F;
+}
+
+input:checked+.slider:before {
+	transform: translateX(26px);
+}
+
+.theme-label {
+	font-size: 0.9rem;
+}
+
+.sidebar-nav {
+	list-style: none;
+	padding: 20px 0;
+	margin: 0;
+	flex-grow: 1;
+}
+
+.sidebar-nav li {
+	margin-bottom: 5px;
+}
+
+.sidebar-nav a {
+	color: rgba(255, 255, 255, 0.8);
+	text-decoration: none;
+	padding: 10px 20px;
+	display: block;
+	transition: all 0.3s;
+	border-left: 3px solid transparent;
+}
+
+.sidebar-nav a:hover {
+	color: white;
+	background-color: rgba(255, 255, 255, 0.1);
+	border-left-color: white;
+}
+
+.sidebar-nav a i {
+	margin-right: 10px;
+	width: 20px;
+	text-align: center;
+}
+
+.submenu {
+	list-style: none;
+	padding-left: 30px;
+	display: none;
+}
+
+.submenu li {
+	margin-bottom: 5px;
+}
+
+.divider {
+	height: 1px;
+	background-color: rgba(255, 255, 255, 0.1);
+	margin: 15px 0;
+}
+
+.logout-btn {
+	color: #E2793B !important;
+}
+
+.logout-btn:hover {
+	background-color: rgba(226, 121, 59, 0.1) !important;
+	border-left-color: #E2793B !important;
+}
+
+.main-content {
+	flex-grow: 1;
+	padding: 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-left: 250px;
+}
+
+.login-container {
+	width: 100%;
+	max-width: 500px;
+}
+
+.login-card {
+	background-color: white;
+	border-radius: 10px;
+	box-shadow: 0 5px 20px rgba(226, 121, 59, 0.1); /* Dark Orange shadow */
+	overflow: hidden;
+}
+
+.login-header {
+	background: linear-gradient(135deg, #FFB16F 0%, #E2793B 100%);
+	color: white;
+	padding: 25px;
+	text-align: center;
+}
+
+.login-header h2 {
+	margin: 0;
+	font-weight: 700;
+	font-family: "Copperplate", "Copperplate Gothic Light", "Copperplate Gothic Bold", serif;
+}
+
+.ui-outputabel {
+	font-weight: bolder;
+}
+
+.login-header p {
+	margin: 5px 0 0;
+	opacity: 0.9;
+}
+
+input {
+	border: 1px solid #ccc;
+	border-radius: 8px;
+	padding: 10px 12px;
+	font-size: 1rem;
+}
+
+.card-body {
+	padding: 25px;
+	background-color: var(--main-bg);
+	color: var(--text-color);
+}
+
+.btn-login {
+	background: linear-gradient(135deg, #FFB16F 0%, #E2793B 100%);
+	color: white;
+	border: none;
+	padding: 12px;
+	font-weight: 600;
+	transition: all 0.3s;
+}
+
+.btn-login:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 5px 15px rgba(226, 121, 59, 0.4);
+	color: white;
+}
+
+.register-link {
+	color: #E2793B;
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.register-link:hover {
+	text-decoration: underline;
+}
+
+.input-group-text {
+	background-color: #FEF9D9;
+}
+
+.text-center {
+	background-color: var(--card-bg);
+	color: var(--text-color);
+}
+
+.ui-button {
+    font-family: "Copperplate", serif;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffb347, #ff7730);
+    border: 2px solid #773711;
+    color: #fff;
+    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.ui-button:hover {
+    background: linear-gradient(135deg, #ff9966, #ff5e1f);
+    transform: translateY(-2px);
+    box-shadow: 3px 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Pressed effect */
+.ui-button:active {
+    transform: translateY(1px);
+    box-shadow: inset 1px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body {
+	background: var(--sign-bg);
+}
+
+body.dark-mode {
+	--main-bg: rgb(42, 43, 69);
+	--logo-image: url("../assets/banner-artemisa-dark.jpg");
+	--banner-image: url("../assets/banner-intro-dark.png");
+	--sidebar-bg: linear-gradient(0deg, rgb(61, 63, 102) 100%, rgb(141, 197, 233) 0%);
+	--sidebutton-color: rgb(141, 197, 234);
+	--sidebutton-hover: rgb(62,64,103);
+	--sidetoggle-switch: rgb(141, 197, 234);
+	--card-bg: rgb(40, 43, 57);
+	--card-text: rgb(210, 233, 247);
+	--text-color: white;
+	--sign-bg: rgb(0,0,0);
+}

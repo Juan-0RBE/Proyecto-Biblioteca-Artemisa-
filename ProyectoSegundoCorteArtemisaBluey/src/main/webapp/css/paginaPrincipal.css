@@ -1,0 +1,292 @@
+@charset "UTF-8";
+/* Estilos para el tema Bingo (claro) - Paleta oficial */
+:root {
+	--light-cream: #FEF9D9;
+	--soft-orange: #FFB16F;
+	--dark-orange: #E2793B;
+	--custom-white: #ffffff;
+	--primary-color: var(--soft-orange);
+	--primary-hover: var(--dark-orange);
+	--secondary-color: #FFEB3B;
+	--background: linear-gradient(135deg, var(--light-cream) 0%, #fef2c2
+		100%);
+	--card-bg: #ffffff;
+	--text-color: #5a3d5c;
+	--text-secondary: #8d6b8f;
+	--input-bg: #ffffff;
+	--input-border: #FFD5B8;
+	--input-focus: var(--dark-orange);
+	--link-color: var(--dark-orange);
+	--shadow: 0 10px 30px rgba(226, 121, 59, 0.2);
+	--sidebar-bg: linear-gradient(0deg, rgb(254, 189, 89) 100%,
+		var(--soft-orange) 0%);
+	--logo-image: url("../assets/banner-artemisa-light.jpg");
+	--banner-image: url("../assets/banner-intro-light.png");
+	--sidebutton-color: #E2793B;
+	--sidebutton-hover: rgb(253, 250, 219);
+	--sidetoggle-switch: #E2793B;
+	--main-bg: #FEF9D9;
+	--card-bg: rgb(250, 176, 112);
+	--card-text: #773711;
+}
+
+/* banner sidebar */
+.logo {
+	width: 250px;
+	aspect-ratio: 150 / 60;
+	background-image: var(--logo-image);
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+body {
+	background: var(--background);
+	color: var(--text-color);
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* sidebar - Si no está, no hay sidebar */
+.sidebar {
+	width: 280px;
+	background: var(--sidebar-bg);
+	color: var(--sidebutton-color);
+	padding: 10px 20px;
+	display: flex;
+	flex-direction: column;
+	box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+	position: fixed;
+	height: 100%;
+}
+
+/* Separador sidebar */
+.sidebar-header {
+	text-align: center;
+	margin-bottom: 10px;
+	padding-bottom: 10px;
+	border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Botones (no tocar, daña iconos) */
+.sidebar-nav {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	flex-grow: 1;
+}
+
+/* margen botones */
+.sidebar-nav li {
+	margin-bottom: 3px;
+}
+
+/* botones */
+.sidebar-nav a {
+	display: flex;
+	align-items: center;
+	padding: 10px 15px;
+	color: var(--sidebutton-color);
+	font-weight: bolder;
+	text-decoration: none;
+	border-radius: 8px;
+	transition: all 0.3s;
+	background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* hover botones */
+.sidebar-nav a:hover {
+	background-color: var(--sidebutton-color);
+	color: var(--sidebutton-hover);
+	transform: translateX(5px);
+}
+
+/* Icono botones sidebar */
+.sidebar-nav i {
+	margin-right: 10px;
+	font-size: 1.2rem;
+}
+
+/* marco del theme toggler */
+.theme-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+}
+
+
+/* Theme checkbox - no hace nada pero dejalo*/
+.switch {
+	position: relative;
+	display: inline-block;
+	width: 50px;
+	height: 24px;
+}
+
+/* Theme checkbox - no hace nada pero dejalo*/
+.switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+/* Theme toggler switch*/
+.slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: var(--sidetoggle-switch);
+	transition: .4s;
+	border-radius: 34px;
+}
+
+/* Theme bola*/
+.slider:before {
+	position: absolute;
+	content: "";
+	height: 16px;
+	width: 16px;
+	left: 4px;
+	bottom: 4px;
+	background-color: white;
+	transition: .4s;
+	border-radius: 50%;
+}
+
+/* Movimiento Theme bola */
+input:checked+.slider:before {
+	transform: translateX(26px);
+}
+
+/* Contenido principal */
+.main {
+	margin-left: 280px;
+	padding-left: 20px;
+	padding-top: 15px;
+	background-color: var(--main-bg);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+/* banner mainPage */
+.banner-intro {
+	background-image: var(--banner-image);
+	width: 730px;
+	aspect-ratio: 730 / 280;
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+/* Bluey botandose los prohibidos */
+.mensaje-bienvenida {
+	background: url("../assets/message-border.png");
+	background-size: contain;
+	width: 360px;
+	height: 48px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+/* contenedor cartas */
+.card-container {
+	display: flex;
+	justify-content: center;
+	gap: 100px;
+	margin: 20px 0;
+}
+/* carta */
+.ui-card {
+	background-color: var(--card-bg);
+	border: 2px dashed var(--card-bg);
+}
+
+
+.ui-card .ui-card-header {
+	background-color: var(--card-bg);
+}
+
+.ui-card .ui-card-title {
+	font-size: 1.5rem;
+	font-family: "Trebuchet MS", sans-serif;
+	color: var(--card-text);
+	background-color: var(--card-bg);
+}
+
+.ui-card .ui-card-body {
+	font-size: 1rem;
+	color: var(--card-text);
+	line-height: 1.5;
+	background-color: var(--card-bg);
+}
+
+body.dark-mode {
+	--main-bg: rgb(42, 43, 69);
+	--logo-image: url("../assets/banner-artemisa-dark.jpg");
+	--banner-image: url("../assets/banner-intro-dark.png");
+	--sidebar-bg: linear-gradient(0deg, rgb(61, 63, 102) 100%, rgb(141, 197, 233) 0%);
+	--sidebutton-color: rgb(141, 197, 234);
+	--sidebutton-hover: rgb(62,64,103);
+	--sidetoggle-switch: rgb(141, 197, 234);
+	--card-bg: rgb(40, 43, 57);
+	--card-text: rgb(210, 233, 247);
+}
+
+
+body.dark-theme .sidebar {
+	background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+	color: #f5f5f5;
+}
+
+body.dark-theme .sidebar-header {
+	border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+body.dark-theme .sidebar-nav a {
+	background-color: rgba(255, 255, 255, 0.05);
+}
+body.dark-theme .sidebar-nav a:hover {
+	background-color: rgb(141, 197, 234);
+}
+
+body.dark-theme .slider {
+	background-color: #ff9800;
+}
+
+body.dark-theme .main {
+	background-color: #1e1e1e;
+}
+
+body.dark-theme .banner-intro {
+	background-image: url("../assets/banner-artemisa-dark.jpg");
+}
+
+body.dark-theme .mensaje-bienvenida {
+	color: #f5f5f5;
+}
+
+body.dark-theme .ui-card {
+	background-color: #2a2a2a;
+	border: 2px dashed #666;
+}
+
+body.dark-theme .ui-card .ui-card-header {
+	background-color: #2a2a2a;
+}
+
+body.dark-theme .ui-card .ui-card-title {
+	color: #ffb74d;
+	background-color: #2a2a2a;
+}
+
+body.dark-theme .ui-card .ui-card-body {
+	color: #ddd;
+	background-color: #2a2a2a;
+}

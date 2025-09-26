@@ -1,0 +1,239 @@
+@charset "UTF-8";
+
+:root {
+	--primary-color: rgb(252, 250, 219);
+	--primary-hover: #2980b9;
+	--background-color: rgb(253, 253, 238);
+	--card-bg: #FFB16F;
+	--text-color: #2c3e50;
+	--text-secondary: #7f8c8d;
+	--border-color: #e0e6ed;
+	--shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	--success-color: #2ecc71;
+	--header-bg: rgb(254, 189, 89);
+	--menu-bg: #ffffff;
+	--menu-hover: #f1f8ff;
+	--code-bg: #f8f9fa;
+	--modal-overlay: rgba(0, 0, 0, 0.5);
+	--soft-orange: #FFB16F;
+	--sidebar-bg: linear-gradient(0deg, rgb(254, 189, 89) 100%,
+		var(--soft-orange) 0%);
+	--logo-image: url("../assets/banner-artemisa-light.jpg");
+	--sidebutton-color: #E2793B;
+	--main-bg: #FEF9D9;
+	--sidebutton-hover: rgb(253, 250, 219);
+	--sidetoggle-switch: #E2793B;
+	--details-bg: rgb(251, 250, 220);
+	--card-text: black;
+	--card-btn: rgb(224, 170, 137);
+	--code-text: rgb(44, 62, 80);
+}
+
+.logo {
+	width: 250px;
+	aspect-ratio: 150/60;
+	background-image: var(--logo-image);
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+/* sidebar - Si no está, no hay sidebar */
+.sidebar {
+	width: 280px;
+	background: var(--sidebar-bg);
+	color: var(--sidebutton-color);
+	padding: 10px 20px;
+	display: flex;
+	flex-direction: column;
+	box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+	position: fixed;
+	height: 100%;
+}
+
+/* Separador sidebar */
+.sidebar-header {
+	text-align: center;
+	margin-bottom: 10px;
+	padding-bottom: 10px;
+	border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Botones (no tocar, daña iconos) */
+.sidebar-nav {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	flex-grow: 1;
+}
+
+/* margen botones */
+.sidebar-nav li {
+	margin-bottom: 3px;
+}
+
+/* botones */
+.sidebar-nav a {
+	display: flex;
+	align-items: center;
+	padding: 10px 15px;
+	color: var(--sidebutton-color);
+	font-weight: bolder;
+	text-decoration: none;
+	border-radius: 8px;
+	transition: all 0.3s;
+	background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* hover botones */
+.sidebar-nav a:hover {
+	background-color: var(--sidebutton-color);
+	color: var(--sidebutton-hover);
+	transform: translateX(5px);
+}
+
+/* Icono botones sidebar */
+.sidebar-nav i {
+	margin-right: 10px;
+	font-size: 1.2rem;
+}
+
+/* marco del theme toggler */
+.theme-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+}
+
+/* Theme checkbox - no hace nada pero dejalo*/
+.switch {
+	position: relative;
+	display: inline-block;
+	width: 50px;
+	height: 24px;
+}
+
+/* Theme checkbox - no hace nada pero dejalo*/
+.switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+/* Theme toggler switch*/
+.slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: var(--sidetoggle-switch);
+	transition: .4s;
+	border-radius: 34px;
+}
+
+/* Theme bola*/
+.slider:before {
+	position: absolute;
+	content: "";
+	height: 16px;
+	width: 16px;
+	left: 4px;
+	bottom: 4px;
+	background-color: white;
+	transition: .4s;
+	border-radius: 50%;
+}
+
+/* Movimiento Theme bola */
+input:checked+.slider:before {
+	transform: translateX(26px);
+}
+
+.main {
+	margin-left: 280px;
+	padding-left: 20px;
+	padding-top: 15px;
+	background-color: var(--main-bg);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.row, .ui-panel-content {
+	background: var(--details-bg);
+	color: #1a1a1a !important;
+	border-radius: 0.5rem;
+	padding: 2rem;
+	max-width: 1200px;
+	margin: auto;
+}
+
+.custom-card {
+	background: var(--sidebutton-color);
+	border-radius: 0.5rem;
+	padding: 1rem;
+	display: flex;
+	gap: 1rem;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	justify-content: space-between;
+	align-items: center;
+	width: 200px;
+}
+
+.card-btn {
+	background: var(--primary-color) !important;
+	color: #0B0C2A !important;
+	border: none !important;
+}
+
+.card-btn:hover {
+	background: var(--card-btn) !important;
+	color: #fff !important;
+}
+
+.custom-card .card-content {
+	flex: 1;
+}
+
+.card-title {
+	font-weight: bold;
+	font-size: 1.2rem;
+	margin-bottom: .5rem;
+	color: var(--card-text);
+	background-color:var(--sidebutton-color);
+}
+
+.card-text {
+	margin-bottom: 1rem;
+	color: var(--card-text);
+}
+
+body {
+	background-color: var(--main-bg);
+}
+
+body .ui-panel .ui-panel-content {
+	background-color: var(--main-bg);
+}
+
+body.dark-mode {
+	--main-bg: rgb(42, 43, 69);
+	--logo-image: url("../assets/banner-artemisa-dark.jpg");
+	--banner-image: url("../assets/banner-intro-dark.png");
+	--sidebar-bg: linear-gradient(0deg, rgb(61, 63, 102) 100%,
+		rgb(141, 197, 233) 0%);
+	--sidebutton-color: rgb(141, 197, 234);
+	--sidebutton-hover: rgb(62, 64, 103);
+	--sidetoggle-switch: rgb(141, 197, 234);
+	--card-bg: rgb(61, 63, 102);
+	--card-text: rgb(210, 233, 247);
+	--background-color: rgb(1, 3, 46);
+	--details-bg: rgb(129, 165, 191);
+	--header-bg: rgb(61, 63, 102);
+	--card-text: white;
+	--code-bg: rgb(253, 250, 215);
+	--code-text: white;
+}
